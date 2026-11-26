@@ -1,0 +1,2 @@
+Person,Method,Reference,Precision,Recall,F1,Notes
+NITISH,spaCy en_core_web_sm,spaCy docs,0.783,0.726,0.753,"CoNLL-2003 test, place labels only"
