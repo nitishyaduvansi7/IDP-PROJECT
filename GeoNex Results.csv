@@ -1,2 +1,6 @@
 Person,Method,Reference,Precision,Recall,F1,Notes
-NITISH,spaCy en_core_web_sm,spaCy docs,0.783,0.726,0.753,"CoNLL-2003 test, place labels only"
+NITISH,spaCy en_core_web_sm,spaCy docs,0.783,0.726,0.753,"Pretrained spaCy small pipeline, GPE and LOC kept as places. Lowest score: it is small and its labels are fixed"
+SITTU,dslim/bert-base-NER,"Devlin et al. (2019), BERT",0.932,0.929,0.931,"Pretrained BERT-base, trained on CoNLL-2003 so score may be optimistic"
+CHANDANA,dslim/bert-large-NER,"Devlin et al. (2019), BERT",0.925,0.929,0.927,"BERT-large fine-tuned on CoNLL-2003. Slightly lower F1 than the base model, so a bigger model did not help here. BERT pretrains on both left and right context (Devlin et al.)"
+THANU,dbmdz/bert-large-cased-finetuned-conll03-english,"Devlin et al. (2019), BERT",0.931,0.932,0.931,"BERT-large cased fine-tuned on CoNLL-2003. Same F1 as BERT-base (0.931). BERT reads context from both directions, then is fine-tuned with one extra output layer"
+TEJAS,Jean-Baptiste/roberta-large-ner-english,"Liu et al. (2019), RoBERTa",0.931,0.939,0.935,"RoBERTa-large NER model. Highest F1 here. RoBERTa is BERT trained longer, on more data, with a better recipe (Liu et al.). Labels had no B-/I- prefix, so a conversion was added before scoring"
